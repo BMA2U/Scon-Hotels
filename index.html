@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta rel="icon" type="image/x-icon" href="favicon.ico">
+    <title>فنادق اليمن - اكتشف أفضل الفنادق</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/hotel.html" class="nav-link">الفنادق</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/add-hotel.html" class="nav-link">أضف فندقك</a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/register.html" class="nav-link">تسجيل الدخول</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/register.html" class="nav-link">إنشاء حساب</a>
+                </li>
+            </ul>
+            <img src="images/sc3.png" alt="logo" class="nav-img-logo">
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم الهيرو -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>اكتشف أفضل الفنادق في اليمن</h1>
+            <p>استمتع بإقامة فاخرة في أفضل الفنادق المنتشرة في جميع أنحاء اليمن</p>
+            
+            <!-- نموذج البحث -->
+            <div class="search-form">
+                <div class="form-group">
+                    <label for="destination">الوجهة</label>
+                    <input type="text" id="destination" placeholder="أين تريد الذهاب؟">
+                </div>
+                <div class="form-group">
+                    <label for="check-in">تاريخ الوصول</label>
+                    <input type="date" id="check-in">
+                </div>
+                <div class="form-group">
+                    <label for="check-out">تاريخ المغادرة</label>
+                    <input type="date" id="check-out">
+                </div>
+                <div class="form-group">
+                    <label for="guests">عدد الضيوف</label>
+                    <select id="guests">
+                        <option value="1">1 ضيف</option>
+                        <option value="2">2 ضيوف</option>
+                        <option value="3">3 ضيوف</option>
+                        <option value="4">4 ضيوف أو أكثر</option>
+                    </select>
+                </div>
+                <button class="search-btn" onclick="searchHotels()">ابحث عن فندق</button>
+            </div>
+
+            <!-- زر أقرب فندق -->
+            <button class="nearby-btn" onclick="findNearestHotel()">
+                <i class="icon-location"></i> ابحث عن أقرب فندق إليك
+            </button>
+        </div>
+    </section>
+
+    <!-- قسم الفنادق المميزة -->
+    <section class="featured-hotels">
+        <div class="container">
+            <h2>فنادق مميزة</h2>
+            <div class="hotels-grid">
+                <!-- فندق 1 -->
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="https://placehold.co/400x300/cccccc/666666?text=فندق+صنعاء" alt="فندق صنعاء">
+                    </div>
+                    <div class="hotel-info">
+                        <h3>فندق صنعاء الدولي</h3>
+                        <p class="hotel-location">صنعاء، اليمن</p>
+                        <div class="hotel-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-value">4.2</span>
+                        </div>
+                        <p class="hotel-price">من 50,000 ريال / ليلة</p>
+                        <a href="pages/hotel-details.html?id=1" class="view-details-btn">عرض التفاصيل</a>
+                    </div>
+                </div>
+
+                <!-- فندق 2 -->
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="https://placehold.co/400x300/cccccc/666666?text=فندق+عدن" alt="فندق عدن">
+                    </div>
+                    <div class="hotel-info">
+                        <h3>منتجع عدن السياحي</h3>
+                        <p class="hotel-location">عدن، اليمن</p>
+                        <div class="hotel-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-value">4.8</span>
+                        </div>
+                        <p class="hotel-price">من 75,000 ريال / ليلة</p>
+                        <a href="pages/hotel-details.html?id=2" class="view-details-btn">عرض التفاصيل</a>
+                    </div>
+                </div>
+
+                <!-- فندق 3 -->
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="https://placehold.co/400x300/cccccc/666666?text=فندق+تعز" alt="فندق تعز">
+                    </div>
+                    <div class="hotel-info">
+                        <h3>فندق تعز الجديد</h3>
+                        <p class="hotel-location">تعز، اليمن</p>
+                        <div class="hotel-rating">
+                            <span class="stars">★★★☆☆</span>
+                            <span class="rating-value">3.9</span>
+                        </div>
+                        <p class="hotel-price">من 35,000 ريال / ليلة</p>
+                        <a href="pages/hotel-details.html?id=3" class="view-details-btn">عرض التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المدن الشعبية -->
+    <section class="popular-cities">
+        <div class="container">
+            <h2>استكشف المدن الشعبية</h2>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <img src="https://placehold.co/400x300/cccccc/666666?text=صنعاء" alt="صنعاء">
+                    <div class="city-info">
+                        <h3>صنعاء</h3>
+                        <p>125 فندق</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <img src="https://placehold.co/400x300/cccccc/666666?text=عدن" alt="عدن">
+                    <div class="city-info">
+                        <h3>عدن</h3>
+                        <p>98 فندق</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <img src="https://placehold.co/400x300/cccccc/666666?text=تعز" alt="تعز">
+                    <div class="city-info">
+                        <h3>تعز</h3>
+                        <p>76 فندق</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <img src="https://placehold.co/400x300/cccccc/666666?text=hdfj" alt="حضرموت">
+                    <div class="city-info">
+                        <h3>حضرموت</h3>
+                        <p>54 فندق</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم كيف يعمل الموقع -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>كيفية حجز فندق</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>اختر وجهتك</h3>
+                    <p>ابحث عن المدينة أو الفندق الذي تريد زيارته</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>حدد تواريخ إقامتك</h3>
+                    <p>اختر تاريخ الوصول وتاريخ المغادرة</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>احجز بسهولة</h3>
+                    <p>أكمل عملية الحجز في بضع خطوات بسيطة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>فنادق اليمن</h3>
+                    <p>نقدم لك أفضل خدمة لحجز الفنادق في جميع أنحاء اليمن</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="hotels.html">الفنادق</a></li>
+                        <li><a href="add-hotel.html">أضف فندقك</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p>هاتف: +967 123 456 789</p>
+                    <p>بريد إلكتروني: info@yemenhotels.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 فنادق اليمن. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>

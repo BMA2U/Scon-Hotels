@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفنادق - فنادق اليمن</title>
+    <link rel="stylesheet" href="/css/hotel.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">فنادق اليمن</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hotels.html" class="nav-link active">الفنادق</a>
+                </li>
+                <li class="nav-item">
+                    <a href="add-hotel.html" class="nav-link">أضف فندقك</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">تسجيل الدخول</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pages/register.html" class="nav-link">إنشاء حساب</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البحث والتصفية -->
+    <section class="hotels-header">
+        <div class="container">
+            <h1>اكتشف أفضل الفنادق في اليمن</h1>
+            <p>ابحث عن الفندق المثالي لإقامتك</p>
+            
+            <div class="search-filters">
+                <div class="filter-group">
+                    <label for="city-filter">المدينة</label>
+                    <select id="city-filter">
+                        <option value="">جميع المدن</option>
+                        <option value="صنعاء">صنعاء</option>
+                        <option value="عدن">عدن</option>
+                        <option value="تعز">تعز</option>
+                        <option value="حضرموت">حضرموت</option>
+                        <option value="الحديدة">الحديدة</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="price-filter">السعر (لليلة)</label>
+                    <select id="price-filter">
+                        <option value="">جميع الأسعار</option>
+                        <option value="0-25000">أقل من 25,000 ريال</option>
+                        <option value="25000-50000">25,000 - 50,000 ريال</option>
+                        <option value="50000-100000">50,000 - 100,000 ريال</option>
+                        <option value="100000+">أكثر من 100,000 ريال</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="rating-filter">التقييم</label>
+                    <select id="rating-filter">
+                        <option value="">جميع التقييمات</option>
+                        <option value="5">5 نجوم</option>
+                        <option value="4">4 نجوم فأعلى</option>
+                        <option value="3">3 نجوم فأعلى</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sort-by">ترتيب حسب</label>
+                    <select id="sort-by">
+                        <option value="recommended">الموصى به</option>
+                        <option value="price-low">السعر (من الأقل للأعلى)</option>
+                        <option value="price-high">السعر (من الأعلى للأقل)</option>
+                        <option value="rating">الأعلى تقييماً</option>
+                    </select>
+                </div>
+                
+                <button class="filter-btn" onclick="applyFilters()">تطبيق الفلاتر</button>
+                <button class="reset-btn" onclick="resetFilters()">إعادة الضبط</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم قائمة الفنادق -->
+    <section class="hotels-listing">
+        <div class="container">
+            <div class="results-info">
+                <h2 id="results-count">عثرنا على 12 فندقاً</h2>
+                <div class="view-options">
+                    <button class="view-option active" data-view="grid">
+                        <i class="fas fa-th"></i> عرض شبكي
+                    </button>
+                    <button class="view-option" data-view="list">
+                        <i class="fas fa-list"></i> عرض قائمة
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hotels-container grid-view" id="hotels-container">
+                <!-- سيتم إضافة الفنادق ديناميكياً باستخدام JavaScript -->
+            </div>
+            
+            <div class="pagination">
+                <button class="pagination-btn" id="prev-page">السابق</button>
+                <span class="page-numbers" id="page-numbers"></span>
+                <button class="pagination-btn" id="next-page">التالي</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخريطة -->
+    <section class="map-section">
+        <div class="container">
+            <h2>خريطة الفنادق</h2>
+            <div class="map-toggle">
+                <button class="toggle-btn active" id="map-view-btn">
+                    <i class="fas fa-map"></i> عرض الخريطة
+                </button>
+                <button class="toggle-btn" id="list-view-btn">
+                    <i class="fas fa-list"></i> عرض القائمة
+                </button>
+            </div>
+            <div class="map-container" id="map-container">
+                <div id="map" style="height: 400px; background: #f5f5f5; display: flex; align-items: center; justify-content: center;">
+                    <p>جاري تحميل الخريطة...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>فنادق اليمن</h3>
+                    <p>نقدم لك أفضل خدمة لحجز الفنادق في جميع أنحاء اليمن</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="hotels.html">الفنادق</a></li>
+                        <li><a href="add-hotel.html">أضف فندقك</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p>هاتف: +967 123 456 789</p>
+                    <p>بريد إلكتروني: info@yemenhotels.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 فنادق اليمن. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // بيانات الفنادق (يمكن استبدالها ببيانات حقيقية من قاعدة البيانات)
+        const hotelsData = [
+            {
+                id: 1,
+                name: "فندق صنعاء الدولي",
+                location: "صنعاء، اليمن",
+                city: "صنعاء",
+                price: 50000,
+                rating: 4.2,
+                stars: 4,
+                image: "https://placehold.co/600x400/3498db/ffffff?text=فندق+صنعاء+الدولي",
+                description: "فندق فاخر يقع في قلب العاصمة صنعاء، يوفر غرفًا مريحة وخدمة ممتازة.",
+                amenities: ["واي فاي مجاني", "موقف سيارات", "مطعم", "غرف لغير المدخنين"],
+                coordinates: { lat: 15.3694, lng: 44.1910 }
+            },
+            {
+                id: 2,
+                name: "منتجع عدن السياحي",
+                location: "عدن، اليمن",
+                city: "عدن",
+                price: 75000,
+                rating: 4.8,
+                stars: 5,
+                image: "https://placehold.co/600x400/e74c3c/ffffff?text=منتجع+عدن+السياحي",
+                description: "منتجع سياحي رائع على شاطئ البحر في عدن، يوفر إطلالات خلابة وخدمات متكاملة.",
+                amenities: ["مسبح", "سبا", "شاطئ خاص", "واي فاي مجاني", "مطعم"],
+                coordinates: { lat: 12.7855, lng: 45.0187 }
+            },
+            {
+                id: 3,
+                name: "فندق تعز الجديد",
+                location: "تعز، اليمن",
+                city: "تعز",
+                price: 35000,
+                rating: 3.9,
+                stars: 3,
+                image: "https://placehold.co/600x400/2ecc71/ffffff?text=فندق+تعز+الجديد",
+                description: "فندق مريح في مدينة تعز، مناسب للسياح والعائلات على حد سواء.",
+                amenities: ["واي فاي مجاني", "موقف سيارات", "مطعم", "خدمة الغرف"],
+                coordinates: { lat: 13.5789, lng: 44.0219 }
+            },
+            {
+                id: 4,
+                name: "فندق سيئون",
+                location: "حضرموت، اليمن",
+                city: "حضرموت",
+                price: 45000,
+                rating: 4.5,
+                stars: 4,
+                image: "https://placehold.co/600x400/9b59b6/ffffff?text=فندق+سيئون",
+                description: "فندق راقي في وادي حضرموت، يجمع بين الأصالة والحداثة.",
+                amenities: ["واي فاي مجاني", "موقف سيارات", "مطعم", "مسبح"],
+                coordinates: { lat: 15.9705, lng: 48.7767 }
+            },
+            {
+                id: 5,
+                name: "فندق الحديدة",
+                location: "الحديدة، اليمن",
+                city: "الحديدة",
+                price: 40000,
+                rating: 4.0,
+                stars: 3,
+                image: "https://placehold.co/600x400/f39c12/ffffff?text=فندق+الحديدة",
+                description: "فندق جميل يطل على البحر الأحمر في مدينة الحديدة.",
+                amenities: ["واي فاي مجاني", "موقف سيارات", "مطعم", "إطلالة على البحر"],
+                coordinates: { lat: 14.8025, lng: 42.9511 }
+            },
+            {
+                id: 6,
+                name: "فندق مأرب",
+                location: "مأرب، اليمن",
+                city: "مأرب",
+                price: 60000,
+                rating: 4.3,
+                stars: 4,
+                image: "https://placehold.co/600x400/34495e/ffffff?text=فندق+مأرب",
+                description: "فندق حديث في محافظة مأرب، بالقرب من المعالم الأثرية.",
+                amenities: ["واي فاي مجاني", "موقف سيارات", "مطعم", "صالة رياضية"],
+                coordinates: { lat: 15.4595, lng: 45.3269 }
+            }
+        ];
+
+        // عناصر DOM
+        const hotelsContainer = document.getElementById('hotels-container');
+        const resultsCount = document.getElementById('results-count');
+        const cityFilter = document.getElementById('city-filter');
+        const priceFilter = document.getElementById('price-filter');
+        const ratingFilter = document.getElementById('rating-filter');
+        const sortBy = document.getElementById('sort-by');
+        const viewOptions = document.querySelectorAll('.view-option');
+        const mapViewBtn = document.getElementById('map-view-btn');
+        const listViewBtn = document.getElementById('list-view-btn');
+        const mapContainer = document.getElementById('map-container');
+        const prevPageBtn = document.getElementById('prev-page');
+        const nextPageBtn = document.getElementById('next-page');
+        const pageNumbers = document.getElementById('page-numbers');
+
+        // حالة التطبيق
+        let currentView = 'grid';
+        let currentPage = 1;
+        const hotelsPerPage = 6;
+        let filteredHotels = [...hotelsData];
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            displayHotels(filteredHotels);
+            setupPagination(filteredHotels);
+            setupEventListeners();
+            initMap();
+        });
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // تغيير طريقة العرض (شبكي/قائمة)
+            viewOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    viewOptions.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentView = this.getAttribute('data-view');
+                    hotelsContainer.className = 'hotels-container ' + currentView + '-view';
+                    displayHotels(filteredHotels);
+                });
+            });
+
+            // تبديل بين الخريطة والقائمة
+            mapViewBtn.addEventListener('click', function() {
+                mapViewBtn.classList.add('active');
+                listViewBtn.classList.remove('active');
+                document.querySelector('.hotels-listing').style.display = 'none';
+                mapContainer.style.display = 'block';
+            });
+
+            listViewBtn.addEventListener('click', function() {
+                listViewBtn.classList.add('active');
+                mapViewBtn.classList.remove('active');
+                document.querySelector('.hotels-listing').style.display = 'block';
+                mapContainer.style.display = 'none';
+            });
+
+            // التنقل بين الصفحات
+            prevPageBtn.addEventListener('click', goToPrevPage);
+            nextPageBtn.addEventListener('click', goToNextPage);
+        }
+
+        // تطبيق الفلاتر
+        function applyFilters() {
+            const city = cityFilter.value;
+            const priceRange = priceFilter.value;
+            const rating = ratingFilter.value;
+            const sortOption = sortBy.value;
+
+            // تصفية حسب المدينة
+            let filtered = city ? hotelsData.filter(hotel => hotel.city === city) : [...hotelsData];
+
+            // تصفية حسب السعر
+            if (priceRange) {
+                if (priceRange === '0-25000') {
+                    filtered = filtered.filter(hotel => hotel.price <= 25000);
+                } else if (priceRange === '25000-50000') {
+                    filtered = filtered.filter(hotel => hotel.price > 25000 && hotel.price <= 50000);
+                } else if (priceRange === '50000-100000') {
+                    filtered = filtered.filter(hotel => hotel.price > 50000 && hotel.price <= 100000);
+                } else if (priceRange === '100000+') {
+                    filtered = filtered.filter(hotel => hotel.price > 100000);
+                }
+            }
+
+            // تصفية حسب التقييم
+            if (rating) {
+                filtered = filtered.filter(hotel => hotel.stars >= parseInt(rating));
+            }
+
+            // ترتيب النتائج
+            if (sortOption === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOption === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortOption === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            filteredHotels = filtered;
+            currentPage = 1;
+            displayHotels(filteredHotels);
+            setupPagination(filteredHotels);
+        }
+
+        // إعادة ضبط الفلاتر
+        function resetFilters() {
+            cityFilter.value = '';
+            priceFilter.value = '';
+            ratingFilter.value = '';
+            sortBy.value = 'recommended';
+            filteredHotels = [...hotelsData];
+            currentPage = 1;
+            displayHotels(filteredHotels);
+            setupPagination(filteredHotels);
+        }
+
+        // عرض الفنادق
+        function displayHotels(hotels) {
+            const startIndex = (currentPage - 1) * hotelsPerPage;
+            const endIndex = startIndex + hotelsPerPage;
+            const paginatedHotels = hotels.slice(startIndex, endIndex);
+
+            resultsCount.textContent = `عثرنا على ${hotels.length} فندقاً`;
+
+            hotelsContainer.innerHTML = '';
+
+            if (paginatedHotels.length === 0) {
+                hotelsContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>لم نعثر على أي فنادق تطابق معايير البحث</h3>
+                        <p>حاول تغيير معايير البحث أو إعادة ضبط الفلاتر</p>
+                        <button class="reset-btn" onclick="resetFilters()">إعادة الضبط</button>
+                    </div>
+                `;
+                return;
+            }
+
+            paginatedHotels.forEach(hotel => {
+                const hotelCard = document.createElement('div');
+                hotelCard.className = 'hotel-card';
+                hotelCard.innerHTML = `
+                    <div class="hotel-image">
+                        <img src="${hotel.image}" alt="${hotel.name}">
+                        <div class="hotel-badge">${hotel.stars} نجوم</div>
+                    </div>
+                    <div class="hotel-info">
+                        <h3>${hotel.name}</h3>
+                        <p class="hotel-location">${hotel.location}</p>
+                        <div class="hotel-rating">
+                            <span class="stars">${getStarRating(hotel.rating)}</span>
+                            <span class="rating-value">${hotel.rating}</span>
+                        </div>
+                        <div class="hotel-amenities">
+                            ${hotel.amenities.slice(0, 3).map(amenity => `<span class="amenity">${amenity}</span>`).join('')}
+                        </div>
+                        <div class="hotel-price">
+                            <span class="price">${hotel.price.toLocaleString()} ريال/ليلة</span>
+                            <a href="hotel-details.html?id=${hotel.id}" class="view-details-btn">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                `;
+                hotelsContainer.appendChild(hotelCard);
+            });
+        }
+
+        // الحصول على النجوم للتقييم
+        function getStarRating(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            let stars = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '★';
+            }
+            
+            if (halfStar) {
+                stars += '⯨';
+            }
+            
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '☆';
+            }
+            
+            return stars;
+        }
+
+        // إعداد نظام الصفحات
+        function setupPagination(hotels) {
+            const totalPages = Math.ceil(hotels.length / hotelsPerPage);
+            
+            if (totalPages <= 1) {
+                document.querySelector('.pagination').style.display = 'none';
+                return;
+            }
+            
+            document.querySelector('.pagination').style.display = 'flex';
+            
+            pageNumbers.textContent = `الصفحة ${currentPage} من ${totalPages}`;
+            
+            prevPageBtn.disabled = currentPage === 1;
+            nextPageBtn.disabled = currentPage === totalPages;
+        }
+
+        // الانتقال للصفحة السابقة
+        function goToPrevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                displayHotels(filteredHotels);
+                setupPagination(filteredHotels);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // الانتقال للصفحة التالية
+        function goToNextPage() {
+            const totalPages = Math.ceil(filteredHotels.length / hotelsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayHotels(filteredHotels);
+                setupPagination(filteredHotels);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // تهيئة الخريطة (وهمية للعرض)
+        function initMap() {
+            // في التطبيق الحقيقي، سيتم استخدام خرائط جوجل أو Leaflet.js
+            setTimeout(() => {
+                document.getElementById('map').innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <i class="fas fa-map-marker-alt" style="font-size: 48px; color: #3498db; margin-bottom: 15px;"></i>
+                        <h3>خريطة الفنادق</h3>
+                        <p>هنا سيتم عرض خريطة تفاعلية تظهر مواقع الفنادق</p>
+                        <p>في النسخة النهائية، سيتم دمج خرائط جوجل أو Leaflet.js</p>
+                    </div>
+                `;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الفندق - فنادق اليمن</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/hotel-details.css">
+    
+        
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container container">
+            <a href="index.html" class="nav-logo">فنادق اليمن</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hotels.html" class="nav-link">الفنادق</a>
+                </li>
+                <li class="nav-item">
+                    <a href="add-hotel.html" class="nav-link">أضف فندقك</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">تسجيل الدخول</a>
+                </li>
+                <li class="nav-item">
+                    <a href="register.html" class="nav-link">إنشاء حساب</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- مسار التنقل -->
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-content">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <a href="hotels.html">الفنادق</a>
+                <span>/</span>
+                <span>فندق صنعاء الدولي</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- قسم معرض الصور -->
+        <section class="hotel-gallery">
+            <div class="gallery-main" id="main-gallery">
+                صورة رئيسية للفندق
+            </div>
+            <div class="gallery-thumbnails">
+                <div class="thumbnail" onclick="changeImage(1)">صورة 1</div>
+                <div class="thumbnail" onclick="changeImage(2)">صورة 2</div>
+                <div class="thumbnail" onclick="changeImage(3)">صورة 3</div>
+                <div class="thumbnail" onclick="changeImage(4)">صورة 4</div>
+            </div>
+        </section>
+
+        <!-- قسم المعلومات الرئيسية -->
+        <section class="hotel-info-main">
+            <div class="hotel-details">
+                <div class="hotel-header">
+                    <div>
+                        <h1 class="hotel-title">فندق صنعاء الدولي</h1>
+                        <div class="hotel-location">
+                            <span class="icon-location"></span>
+                            <span>صنعاء، اليمن</span>
+                        </div>
+                        <div class="hotel-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-value">4.2/5</span>
+                        </div>
+                    </div>
+                    <div class="hotel-price">
+                        <div class="price-label">ابتداءً من</div>
+                        <div class="price-amount">50,000 ريال</div>
+                        <div class="price-note">لليلة الواحدة</div>
+                        <button class="book-now-btn" onclick="location.href='booking.html'">احجز الآن</button>
+                    </div>
+                </div>
+                
+                <p>فندق فاخر يقع في قلب العاصمة صنعاء، يوفر غرفًا مريحة وخدمة ممتازة. يتميز الفندق بإطلالة رائعة على المدينة ويوفر جميع وسائل الراحة والرفاهية للضيوف.</p>
+            </div>
+            
+            <div class="hotel-features">
+                <h2 class="section-title">مميزات الفندق</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="icon-wifi"></span>
+                        </div>
+                        <div class="feature-text">
+                            <h4>واي فاي مجاني</h4>
+                            <p>إنترنت عالي السرعة في جميع أنحاء الفندق</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="icon-parking"></span>
+                        </div>
+                        <div class="feature-text">
+                            <h4>موقف سيارات</h4>
+                            <p>موقف آمن ومجاني للسيارات</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="icon-restaurant"></span>
+                        </div>
+                        <div class="feature-text">
+                            <h4>مطعم</h4>
+                            <p>يقدم أشهى المأكولات المحلية والعالمية</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="icon-pool"></span>
+                        </div>
+                        <div class="feature-text">
+                            <h4>مسبح</h4>
+                            <p>مسبح خارجي مع منطقة استرخاء</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="icon-spa"></span>
+                        </div>
+                        <div class="feature-text">
+                            <h4>سبا و wellness</h4>
+                            <p>خدمات المساج والعلاجات التجميلية</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="icon-gym"></span>
+                        </div>
+                        <div class="feature-text">
+                            <h4>صالة رياضية</h4>
+                            <p>مجهزة بأحدث الأجهزة الرياضية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الوصف -->
+        <section class="hotel-description">
+            <h2 class="section-title">وصف الفندق</h2>
+            <div class="description-text">
+                <p>فندق صنعاء الدولي هو تحفة معمارية تجمع بين الأصالة اليمنية والحداثة العالمية. يقع في قلب العاصمة صنعاء، على بعد دقائق فقط من المعالم التاريخية والأسواق الشعبية.</p>
+                <p>يضم الفندق 120 غرفة وجناحًا فاخرًا، جميعها مجهزة بأحدث وسائل الراحة والتكنولوجيا. يتميز الفندق بتصميم داخلي فاخر يجمع بين الأناقة والراحة.</p>
+                <p>يقدم الفندق مجموعة متنوعة من المرافق والخدمات بما في ذلك ثلاثة مطاعم تقدم أشهى المأكولات العالمية والمحلية، وبار أنيق، ومسبح خارجي مع منطقة استرخاء، ومركز للياقة البدنية مجهز بأحدث الأجهزة، وسبا يوفر مجموعة واسعة من العلاجات.</p>
+                <p>لرجال الأعمال، يوفر الفندق مركزًا للمؤتمرات والاجتماعات مجهزًا بأحدث التقنيات، مع طاقم محترف لتنظيم الفعاليات والاجتماعات.</p>
+            </div>
+        </section>
+
+        <!-- قسم التقييمات -->
+        <section class="hotel-reviews">
+            <h2 class="section-title">تقييمات النزلاء</h2>
+            <div class="review-summary">
+                <div class="overall-rating">
+                    <div class="rating-score">4.2</div>
+                    <div class="rating-stars">★★★★☆</div>
+                    <div class="rating-count">بناءً على 128 تقييم</div>
+                </div>
+                <div class="rating-bars">
+                    <div class="rating-bar">
+                        <div class="bar-label">5 نجوم</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="bar-value">65%</div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="bar-label">4 نجوم</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 20%;"></div>
+                        </div>
+                        <div class="bar-value">20%</div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="bar-label">3 نجوم</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 10%;"></div>
+                        </div>
+                        <div class="bar-value">10%</div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="bar-label">2 نجوم</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 3%;"></div>
+                        </div>
+                        <div class="bar-value">3%</div>
+                    </div>
+                    <div class="rating-bar">
+                        <div class="bar-label">1 نجمة</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 2%;"></div>
+                        </div>
+                        <div class="bar-value">2%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reviews-list">
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">م</div>
+                            <div class="reviewer-details">
+                                <h4>محمد أحمد</h4>
+                                <div class="review-date">15 نوفمبر 2023</div>
+                            </div>
+                        </div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <div class="review-content">
+                        <p>إقامة رائعة في فندق مميز. الغرف نظيفة ومريحة، والخدمة ممتازة، والموقع استراتيجي قريب من everything. سأعود again definitely.</p>
+                    </div>
+                </div>
+                
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">س</div>
+                            <div class="reviewer-details">
+                                <h4>سارة عبدالله</h4>
+                                <div class="review-date">8 نوفمبر 2023</div>
+                            </div>
+                        </div>
+                        <div class="review-stars">★★★★☆</div>
+                    </div>
+                    <div class="review-content">
+                        <p>الفندق جميل والخدمة جيدة، لكن الأسعار مرتفعة بعض الشيء. الموقع ممتاز والإفطار كان لذيذًا ومتنوعًا.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الموقع -->
+        <section class="hotel-location-section">
+            <h2 class="section-title">موقع الفندق</h2>
+            <p>يقع فندق صنعاء الدولي في قلب العاصمة صنعاء، على بعد 10 دقائق فقط من المطار الدولي، وعلى مقربة من المعالم التاريخية والأسواق الشعبية.</p>
+            
+            <div class="map-container">
+                خريطة توضح موقع الفندق في صنعاء
+            </div>
+            
+            <div class="features-grid" style="margin-top: 1.5rem;">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <span class="icon-aircon"></span>
+                    </div>
+                    <div class="feature-text">
+                        <h4>المسافة من المطار</h4>
+                        <p>10 دقائق بالسيارة</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <span class="icon-bed"></span>
+                    </div>
+                    <div class="feature-text">
+                        <h4>قرب المعالم السياحية</h4>
+                        <p>5 دقائق لسوق الملح</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <span class="icon-breakfast"></span>
+                    </div>
+                    <div class="feature-text">
+                        <h4>وسائل المواصلات</h4>
+                        <p>تتوفر سيارات الأجرة بسهولة</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>فنادق اليمن</h3>
+                    <p>نقدم لك أفضل خدمة لحجز الفنادق في جميع أنحاء اليمن</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="hotels.html">الفنادق</a></li>
+                        <li><a href="add-hotel.html">أضف فندقك</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p>هاتف: +967 123 456 789</p>
+                    <p>بريد إلكتروني: info@yemenhotels.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 فنادق اليمن. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

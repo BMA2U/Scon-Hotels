@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - فنادق اليمن</title>
+    <link rel="stylesheet" href="../css/regsty.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">فنادق اليمن</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="..\index.html" class="nav-link">الرئيسية</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hotels.html" class="nav-link">الفنادق</a>
+                </li>
+                <li class="nav-item">
+                    <a href="add-hotel.html" class="nav-link">أضف فندقك</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">تسجيل الدخول</a>
+                </li>
+                <li class="nav-item">
+                    <a href="register.html" class="nav-link active">إنشاء حساب</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم تسجيل المستخدم -->
+    <section class="auth-container">
+        <div class="auth-form">
+            <h2>إنشاء حساب جديد</h2>
+            <p>انضم إلينا واستمتع بتجربة حجز فريدة</p>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="fullName" name="fullName" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="error-message" id="fullNameError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <div class="input-with-icon">
+                        <input type="email" id="email" name="email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <div class="input-with-icon">
+                        <input type="tel" id="phone" name="phone" required>
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="password" name="password" required>
+                        <i class="fas fa-lock"></i>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">تأكيد كلمة المرور</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                    <label for="agreeTerms">أوافق على <a href="#">شروط الاستخدام</a> و <a href="#">سياسة الخصوصية</a></label>
+                </div>
+                
+                <button type="submit" class="auth-btn">إنشاء حساب</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>هل لديك حساب بالفعل؟ <a href="/login.html">سجل الدخول هنا</a></p>
+            </div>
+        </div>
+        
+        <div class="auth-image">
+            <img src="https://placehold.co/600x800/3498db/ffffff?text=فنادق+اليمن" alt="فنادق اليمن">
+            <div class="auth-image-content">
+                <h3>انضم إلى آلاف المسافرين</h3>
+                <p>استمتع بتجربة حجز سهلة ومميزة لأفضل الفنادق في اليمن</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>فنادق اليمن</h3>
+                    <p>نقدم لك أفضل خدمة لحجز الفنادق في جميع أنحاء اليمن</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="hotels.html">الفنادق</a></li>
+                        <li><a href="add-hotel.html">أضف فندقك</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p>هاتف: +967 123 456 789</p>
+                    <p>بريد إلكتروني: info@yemenhotels.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 فنادق اليمن. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // كود خاص بصفحة التسجيل
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('registerForm');
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            
+            // إظهار/إخفاء كلمة المرور
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.querySelector('i').classList.toggle('fa-eye');
+                this.querySelector('i').classList.toggle('fa-eye-slash');
+            });
+            
+            // التحقق من صحة البيانات عند الإرسال
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // التحقق من الاسم الكامل
+                const fullName = document.getElementById('fullName');
+                const fullNameError = document.getElementById('fullNameError');
+                if (fullName.value.trim().length < 3) {
+                    fullNameError.textContent = 'الاسم الكامل يجب أن يكون على الأقل 3 أحرف';
+                    isValid = false;
+                } else {
+                    fullNameError.textContent = '';
+                }
+                
+                // التحقق من البريد الإلكتروني
+                const email = document.getElementById('email');
+                const emailError = document.getElementById('emailError');
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email.value)) {
+                    emailError.textContent = 'يرجى إدخال بريد إلكتروني صحيح';
+                    isValid = false;
+                } else {
+                    emailError.textContent = '';
+                }
+                
+                // التحقق من رقم الهاتف
+                const phone = document.getElementById('phone');
+                const phoneError = document.getElementById('phoneError');
+                const phonePattern = /^(\+?967|0)?[0-9]{7,9}$/;
+                if (!phonePattern.test(phone.value.replace(/\s/g, ''))) {
+                    phoneError.textContent = 'يرجى إدخال رقم هاتف يمني صحيح';
+                    isValid = false;
+                } else {
+                    phoneError.textContent = '';
+                }
+                
+                // التحقق من كلمة المرور
+                const password = document.getElementById('password');
+                const passwordError = document.getElementById('passwordError');
+                if (password.value.length < 6) {
+                    passwordError.textContent = 'كلمة المرور يجب أن تكون على الأقل 6 أحرف';
+                    isValid = false;
+                } else {
+                    passwordError.textContent = '';
+                }
+                
+                // التحقق من تطابق كلمة المرور
+                const confirmPassword = document.getElementById('confirmPassword');
+                const confirmPasswordError = document.getElementById('confirmPasswordError');
+                if (password.value !== confirmPassword.value) {
+                    confirmPasswordError.textContent = 'كلمة المرور غير متطابقة';
+                    isValid = false;
+                } else {
+                    confirmPasswordError.textContent = '';
+                }
+                
+                // إذا كانت جميع البيانات صحيحة
+                if (isValid) {
+                    // هنا يمكن إرسال البيانات إلى الخادم أو حفظها محلياً
+                    alert('تم إنشاء الحساب بنجاح! سيتم توجيهك إلى صفحة تسجيل الدخول.');
+                    registerForm.reset();
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

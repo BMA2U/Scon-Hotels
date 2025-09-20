@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز فندق - فنادق اليمن</title>
+     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/booking.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container container">
+            <a href="index.html" class="nav-logo">فنادق اليمن</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hotels.html" class="nav-link">الفنادق</a>
+                </li>
+                <li class="nav-item">
+                    <a href="add-hotel.html" class="nav-link">أضف فندقك</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">تسجيل الدخول</a>
+                </li>
+                <li class="nav-item">
+                    <a href="register.html" class="nav-link">إنشاء حساب</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- مسار التنقل -->
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-content">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <a href="hotels.html">الفنادق</a>
+                <span>/</span>
+                <a href="hotel-details.html">فندق صنعاء الدولي</a>
+                <span>/</span>
+                <span>الحجز</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="booking-container">
+            <!-- قسم معلومات الحجز -->
+            <div class="booking-content">
+                <!-- معلومات الفندق -->
+                <div class="hotel-summary">
+                    <div class="hotel-summary-header">
+                        <div class="hotel-image">فندق صنعاء الدولي</div>
+                        <div class="hotel-info">
+                            <h2>فندق صنعاء الدولي</h2>
+                            <div class="hotel-location">
+                                <span class="icon-location"></span>
+                                <span>صنعاء، اليمن</span>
+                            </div>
+                            <div class="hotel-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-value">4.2/5</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-dates">
+                        <div class="date-box">
+                            <div class="date-label">تاريخ الوصول</div>
+                            <div class="date-value" id="check-in-date">السبت، 15 ديسمبر 2023</div>
+                        </div>
+                        <div class="date-box">
+                            <div class="date-label">تاريخ المغادرة</div>
+                            <div class="date-value" id="check-out-date">الإثنين، 17 ديسمبر 2023</div>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-dates">
+                        <div class="date-box">
+                            <div class="date-label">عدد الليالي</div>
+                            <div class="date-value" id="nights-count">2 ليلة</div>
+                        </div>
+                        <div class="date-box">
+                            <div class="date-label">عدد الضيوف</div>
+                            <div class="date-value" id="guests-count">2 ضيفان</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نموذج الحجز -->
+                <form class="booking-form" id="bookingForm">
+                    <h2 class="form-title">تفاصيل الحجز</h2>
+                    
+                    <div class="form-section">
+                        <h3 class="section-title">معلومات الشخص الأساسي</h3>
+                        <div class="guest-details">
+                            <div class="form-group">
+                                <label for="firstName">الاسم الأول</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">اسم العائلة</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required>
+                            <div class="form-note">سيتم إرسال تأكيد الحجز إلى هذا البريد</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="section-title">تفاصيل الإقامة</h3>
+                        <div class="form-group">
+                            <label for="roomType">نوع الغرفة</label>
+                            <select id="roomType" name="roomType" required>
+                                <option value="">اختر نوع الغرفة</option>
+                                <option value="standard">غرفة قياسية</option>
+                                <option value="deluxe">غرفة ديلوكس</option>
+                                <option value="suite">جناح</option>
+                            </select>
+                        </div>
+                        
+                        <div class="guest-details">
+                            <div class="form-group">
+                                <label for="adults">عدد البالغين</label>
+                                <select id="adults" name="adults" required>
+                                    <option value="1">1 بالغ</option>
+                                    <option value="2" selected>2 بالغين</option>
+                                    <option value="3">3 بالغين</option>
+                                    <option value="4">4 بالغين</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="children">عدد الأطفال</label>
+                                <select id="children" name="children">
+                                    <option value="0" selected>لا يوجد</option>
+                                    <option value="1">1 طفل</option>
+                                    <option value="2">2 أطفال</option>
+                                    <option value="3">3 أطفال</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="section-title">طلبات خاصة (اختياري)</h3>
+                        <div class="form-group">
+                            <label for="specialRequests">طلبات خاصة</label>
+                            <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="أي طلبات خاصة أو ملاحظات تريد إضافتها لحجزك..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- ملخص الحجز -->
+            <div class="booking-summary">
+                <h2 class="summary-title">ملخص الحجز</h2>
+                
+                <div class="summary-item">
+                    <span class="summary-label">السعر لكل ليلة</span>
+                    <span class="summary-value">50,000 ريال</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">عدد الليالي</span>
+                    <span class="summary-value">2</span>
+                </div>
+                
+                <div class="price-details">
+                    <div class="summary-item">
+                        <span class="summary-label">السعر الإجمالي</span>
+                        <span class="summary-value">100,000 ريال</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">الضرائب والرسوم</span>
+                        <span class="summary-value">10,000 ريال</span>
+                    </div>
+                </div>
+                
+                <div class="total-price">
+                    <span>المبلغ الإجمالي</span>
+                    <span>110,000 ريال</span>
+                </div>
+                
+                <button type="submit" form="bookingForm" class="book-now-btn">أكمل الحجز</button>
+                
+                <div class="security-note">
+                    <span class="icon-security"></span>
+                    <span>معلومات الدفع محمية وآمنة</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>فنادق اليمن</h3>
+                    <p>نقدم لك أفضل خدمة لحجز الفنادق في جميع أنحاء اليمن</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="hotels.html">الفنادق</a></li>
+                        <li><a href="add-hotel.html">أضف فندقك</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p>هاتف: +967 123 456 789</p>
+                    <p>بريد إلكتروني: info@yemenhotels.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 فنادق اليمن. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
